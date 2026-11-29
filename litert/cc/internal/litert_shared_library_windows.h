@@ -135,7 +135,8 @@ inline void* DlSym(void* handle, const char* symbol) {
     handle = GetModuleHandle(NULL);
   }
 
-  void* address = GetProcAddress(static_cast<HMODULE>(handle), symbol);
+  void* address = reinterpret_cast<void*>(
+      GetProcAddress(static_cast<HMODULE>(handle), symbol));
   if (!address) {
     DWORD error = GetLastError();
     g_last_error = "Failed to find symbol '" + std::string(symbol) +
